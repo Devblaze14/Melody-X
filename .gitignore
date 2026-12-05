@@ -1,0 +1,38 @@
+# R session and user-specific files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj
+
+# R generated files
+Rplots.pdf
+charts/.err
+
+# Java / Hadoop build output
+mapreduce/classes/
+mapreduce/music.jar
+*.class
+*.jar
+
+# Hive and Hadoop runtime output
+hive_results.txt/
+hive_results.txt
+hive_metastore_db/
+metastore_db/
+derby.log
+spark-warehouse/
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*~

@@ -1,0 +1,38 @@
+name: Validate R charts
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  r-charts:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install R dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes r-base r-cran-dplyr r-cran-ggplot2 r-cran-tidyr
+
+      - name: Generate charts
+        run: |
+          mkdir -p charts
+          cd charts
+          for script in ../r/R-*.R; do
+            Rscript "$script"
+          done
+
+      - name: Verify chart files
+        run: |
+          test -s charts/chart1_top_genres.png
+          test -s charts/chart2_hit_vs_nonhit.png
+          test -s charts/chart3_popularity_distribution.png
+          test -s charts/chart4_hit_rate_by_family.png
+          test -s charts/chart5_correlation_heatmap.png
+          test -s charts/chart6_mood_map.png
